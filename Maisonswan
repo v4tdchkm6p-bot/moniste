@@ -1,0 +1,719 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Maison Swan — Formulaire témoignage</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,400&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bleu-nuit: #0D1B4B;
+      --or: #C9A96E;
+      --or-pale: #E8D5B0;
+      --ivoire: #F7F4EE;
+      --lin: #E8DDD0;
+      --anthracite: #2C2C2A;
+      --gris: #77736B;
+      --gris-clair: #AAA59A;
+      --blanc: #FFFFFF;
+      --rouge-doux: #8F3E3E;
+      --vert-doux: #4E6F5B;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'DM Sans', sans-serif;
+      background: var(--ivoire);
+      color: var(--anthracite);
+      line-height: 1.6;
+    }
+
+    .page {
+      min-height: 100vh;
+      background:
+        radial-gradient(circle at top right, rgba(201,169,110,.15), transparent 38rem),
+        linear-gradient(180deg, var(--bleu-nuit) 0 360px, var(--ivoire) 360px 100%);
+      padding: 2rem 1.25rem 4rem;
+    }
+
+    .container {
+      width: min(980px, 100%);
+      margin: 0 auto;
+    }
+
+    header {
+      color: var(--ivoire);
+      padding: 2rem 0 3rem;
+      display: flex;
+      justify-content: space-between;
+      gap: 2rem;
+      align-items: flex-start;
+    }
+
+    .brand {
+      font-family: 'Cormorant Garamond', serif;
+      color: var(--or);
+      letter-spacing: .09em;
+      font-size: clamp(1.6rem, 3vw, 2.2rem);
+      font-weight: 500;
+      line-height: 1;
+    }
+
+    .brand span {
+      display: block;
+      font-family: 'DM Sans', sans-serif;
+      font-size: .68rem;
+      color: rgba(247,244,238,.55);
+      letter-spacing: .18em;
+      text-transform: uppercase;
+      margin-top: .8rem;
+      font-weight: 400;
+    }
+
+    .header-note {
+      max-width: 340px;
+      font-size: .78rem;
+      color: rgba(247,244,238,.62);
+      text-align: right;
+      font-weight: 300;
+    }
+
+    .hero-card {
+      background: var(--blanc);
+      border: 1px solid rgba(201,169,110,.35);
+      box-shadow: 0 24px 80px rgba(13,27,75,.12);
+      padding: clamp(2rem, 5vw, 4rem);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero-card::after {
+      content: 'SWAN';
+      position: absolute;
+      right: -1rem;
+      top: 1rem;
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(5rem, 13vw, 10rem);
+      color: rgba(201,169,110,.06);
+      letter-spacing: .18em;
+      pointer-events: none;
+    }
+
+    .eyebrow {
+      display: flex;
+      gap: .75rem;
+      align-items: center;
+      font-size: .68rem;
+      text-transform: uppercase;
+      letter-spacing: .18em;
+      color: var(--or);
+      margin-bottom: 1.2rem;
+      font-weight: 500;
+    }
+
+    .eyebrow::before {
+      content: '';
+      display: inline-block;
+      width: 2rem;
+      height: 1px;
+      background: var(--or);
+    }
+
+    h1, h2, h3, legend {
+      font-family: 'Cormorant Garamond', serif;
+      color: var(--bleu-nuit);
+      font-weight: 400;
+    }
+
+    h1 {
+      max-width: 660px;
+      font-size: clamp(2.4rem, 6vw, 4.7rem);
+      line-height: 1.05;
+      letter-spacing: -.02em;
+      margin-bottom: 1.25rem;
+      position: relative;
+      z-index: 1;
+    }
+
+    h1 em { color: var(--or); font-style: italic; }
+
+    .intro {
+      max-width: 680px;
+      font-size: 1rem;
+      font-weight: 300;
+      color: var(--anthracite);
+      position: relative;
+      z-index: 1;
+    }
+
+    .intro strong { color: var(--bleu-nuit); font-weight: 500; }
+
+    .meta-row {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1px;
+      margin-top: 2rem;
+      background: var(--lin);
+      border: 1px solid var(--lin);
+      position: relative;
+      z-index: 1;
+    }
+
+    .meta-item {
+      background: var(--ivoire);
+      padding: 1rem;
+    }
+
+    .meta-label {
+      display: block;
+      font-size: .62rem;
+      text-transform: uppercase;
+      letter-spacing: .14em;
+      color: var(--gris-clair);
+      font-weight: 600;
+      margin-bottom: .25rem;
+    }
+
+    .meta-value {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.15rem;
+      color: var(--bleu-nuit);
+    }
+
+    form {
+      margin-top: 2rem;
+      display: grid;
+      gap: 1.25rem;
+    }
+
+    .section-card {
+      background: var(--blanc);
+      border: 1px solid var(--lin);
+      padding: clamp(1.5rem, 4vw, 2.5rem);
+      box-shadow: 0 12px 34px rgba(13,27,75,.045);
+    }
+
+    .section-head {
+      display: grid;
+      grid-template-columns: auto 1fr;
+      gap: 1rem;
+      align-items: start;
+      margin-bottom: 1.75rem;
+    }
+
+    .section-number {
+      width: 3.2rem;
+      height: 3.2rem;
+      border: 1px solid rgba(201,169,110,.5);
+      display: grid;
+      place-items: center;
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.5rem;
+      color: var(--or);
+      background: var(--ivoire);
+    }
+
+    legend, h2 {
+      font-size: clamp(1.5rem, 3vw, 2.1rem);
+      line-height: 1.12;
+      margin-bottom: .35rem;
+    }
+
+    .section-desc {
+      font-size: .87rem;
+      color: var(--gris);
+      font-weight: 300;
+      max-width: 700px;
+    }
+
+    .field {
+      margin-bottom: 1.5rem;
+    }
+
+    .field:last-child { margin-bottom: 0; }
+
+    label, .question-label {
+      display: block;
+      font-size: .9rem;
+      color: var(--bleu-nuit);
+      font-weight: 500;
+      margin-bottom: .5rem;
+    }
+
+    .hint {
+      display: block;
+      color: var(--gris-clair);
+      font-size: .76rem;
+      font-weight: 300;
+      margin-top: -.15rem;
+      margin-bottom: .6rem;
+    }
+
+    input[type='text'], input[type='email'], select, textarea {
+      width: 100%;
+      border: 1px solid var(--lin);
+      background: var(--ivoire);
+      color: var(--anthracite);
+      padding: .95rem 1rem;
+      font-family: 'DM Sans', sans-serif;
+      font-size: .9rem;
+      font-weight: 300;
+      outline: none;
+      transition: border-color .25s, background .25s;
+      border-radius: 0;
+    }
+
+    textarea { min-height: 116px; resize: vertical; }
+
+    input:focus, select:focus, textarea:focus {
+      border-color: var(--or);
+      background: var(--blanc);
+    }
+
+    .two-cols {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1rem;
+    }
+
+    .options {
+      display: grid;
+      gap: .7rem;
+    }
+
+    .option {
+      display: flex;
+      gap: .7rem;
+      align-items: flex-start;
+      padding: .85rem .95rem;
+      border: 1px solid var(--lin);
+      background: var(--ivoire);
+      cursor: pointer;
+      transition: border-color .25s, background .25s;
+    }
+
+    .option:hover {
+      border-color: rgba(201,169,110,.65);
+      background: var(--blanc);
+    }
+
+    .option input {
+      margin-top: .25rem;
+      accent-color: var(--bleu-nuit);
+      flex: 0 0 auto;
+    }
+
+    .option span {
+      font-size: .86rem;
+      color: var(--anthracite);
+      font-weight: 300;
+    }
+
+    .nps-grid {
+      display: grid;
+      grid-template-columns: repeat(11, 1fr);
+      gap: .4rem;
+      margin-top: .8rem;
+    }
+
+    .nps-grid label {
+      margin: 0;
+      cursor: pointer;
+    }
+
+    .nps-grid input { position: absolute; opacity: 0; pointer-events: none; }
+
+    .nps-box {
+      display: grid;
+      place-items: center;
+      height: 2.7rem;
+      border: 1px solid var(--lin);
+      background: var(--ivoire);
+      color: var(--bleu-nuit);
+      font-size: .85rem;
+      font-weight: 500;
+      transition: background .25s, border-color .25s, color .25s;
+    }
+
+    .nps-grid input:checked + .nps-box {
+      background: var(--bleu-nuit);
+      color: var(--or);
+      border-color: var(--bleu-nuit);
+    }
+
+    .nps-caption {
+      display: flex;
+      justify-content: space-between;
+      color: var(--gris-clair);
+      font-size: .72rem;
+      margin-top: .55rem;
+    }
+
+    .consent-box {
+      border: 1px solid rgba(201,169,110,.5);
+      background: linear-gradient(135deg, rgba(201,169,110,.12), rgba(247,244,238,.95));
+      padding: 1.25rem;
+      margin-top: .5rem;
+    }
+
+    .legal-text {
+      font-size: .74rem;
+      color: var(--gris);
+      font-weight: 300;
+      line-height: 1.7;
+    }
+
+    .legal-text strong { color: var(--bleu-nuit); font-weight: 500; }
+
+    .required {
+      color: var(--or);
+      font-weight: 600;
+    }
+
+    .submit-zone {
+      background: var(--bleu-nuit);
+      padding: clamp(1.5rem, 4vw, 2.5rem);
+      color: var(--ivoire);
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: 2rem;
+      align-items: center;
+    }
+
+    .submit-zone h2 {
+      color: var(--ivoire);
+      margin-bottom: .4rem;
+    }
+
+    .submit-zone p {
+      color: rgba(247,244,238,.6);
+      font-size: .88rem;
+      font-weight: 300;
+      max-width: 600px;
+    }
+
+    button {
+      border: none;
+      background: var(--or);
+      color: var(--bleu-nuit);
+      padding: 1rem 1.65rem;
+      font-family: 'DM Sans', sans-serif;
+      text-transform: uppercase;
+      letter-spacing: .12em;
+      font-weight: 600;
+      font-size: .75rem;
+      cursor: pointer;
+      transition: opacity .25s, transform .25s;
+      white-space: nowrap;
+    }
+
+    button:hover { opacity: .9; transform: translateY(-1px); }
+
+    .footer {
+      text-align: center;
+      padding: 2rem 0 0;
+      color: rgba(44,44,42,.42);
+      font-size: .72rem;
+      font-weight: 300;
+    }
+
+    .footer strong {
+      color: var(--bleu-nuit);
+      font-weight: 500;
+    }
+
+    .divider {
+      height: 1px;
+      background: var(--lin);
+      margin: 1.5rem 0;
+    }
+
+    @media (max-width: 760px) {
+      .page { padding: 1rem .8rem 2.5rem; }
+      header { display: block; padding: 1.4rem 0 2rem; }
+      .header-note { text-align: left; margin-top: 1rem; }
+      .hero-card { padding: 1.5rem; }
+      .meta-row { grid-template-columns: 1fr; }
+      .two-cols { grid-template-columns: 1fr; }
+      .section-head { grid-template-columns: 1fr; }
+      .nps-grid { grid-template-columns: repeat(6, 1fr); }
+      .submit-zone { grid-template-columns: 1fr; }
+      button { width: 100%; }
+    }
+  </style>
+</head>
+<body>
+  <main class="page">
+    <div class="container">
+      <header>
+        <div class="brand">Maison Swan<span>Trajectoires professionnelles · Transformation · Justesse</span></div>
+        <p class="header-note">Formulaire confidentiel de retour d’expérience. Vos réponses ne seront utilisées qu’avec votre accord explicite.</p>
+      </header>
+
+      <section class="hero-card" aria-labelledby="titre-formulaire">
+        <p class="eyebrow">Témoignage client</p>
+        <h1 id="titre-formulaire">Ce que vous avez vécu mérite <em>d'être transmis.</em></h1>
+        <div class="intro">
+          <p>Bonjour,</p>
+          <p>Grâce à l'accompagnement personnalisé de Nathalie, vous avez développé des compétences et une expérience qui constituent de véritables atouts. Votre expérience a de la valeur — pas seulement pour vous, mais pour d’autres personnes qui s’interrogent aujourd’hui sur leur trajectoire.</p>
+          <p>Ce questionnaire prend <strong>5 à 7 minutes</strong>. Vos réponses sont confidentielles et ne seront utilisées qu’avec votre accord explicite.</p>
+          <p><strong>Merci de votre confiance.</strong></p>
+        </div>
+
+        <div class="meta-row" aria-label="Informations pratiques">
+          <div class="meta-item">
+            <span class="meta-label">Durée</span>
+            <span class="meta-value">5 à 7 minutes</span>
+          </div>
+          <div class="meta-item">
+            <span class="meta-label">Confidentialité</span>
+            <span class="meta-value">Réponses privées</span>
+          </div>
+          <div class="meta-item">
+            <span class="meta-label">Publication</span>
+            <span class="meta-value">Accord obligatoire</span>
+          </div>
+        </div>
+      </section>
+
+      <form name="temoignage-maison-swan" method="POST" data-netlify="true" netlify-honeypot="bot-field">
+        <input type="hidden" name="form-name" value="temoignage-maison-swan">
+        <p style="display:none;">
+          <label>Ne pas remplir ce champ : <input name="bot-field"></label>
+        </p>
+        <section class="section-card">
+          <div class="section-head">
+            <div class="section-number">0</div>
+            <div>
+              <h2>Vos informations</h2>
+              <p class="section-desc">Ces éléments permettent de vous recontacter pour validation avant toute éventuelle publication.</p>
+            </div>
+          </div>
+
+          <div class="two-cols">
+            <div class="field">
+              <label for="prenom">Prénom <span class="required">*</span></label>
+              <input id="prenom" name="prenom" type="text" placeholder="Votre prénom" required>
+            </div>
+            <div class="field">
+              <label for="email">Email <span class="required">*</span></label>
+              <input id="email" name="email" type="email" placeholder="votre@email.fr" required>
+            </div>
+          </div>
+
+          <div class="two-cols">
+            <div class="field">
+              <label for="secteur">Secteur d’activité</label>
+              <input id="secteur" name="secteur" type="text" placeholder="Ex. santé, industrie, conseil, public...">
+            </div>
+            <div class="field">
+              <label for="accompagnement">Type d’accompagnement</label>
+              <select id="accompagnement" name="accompagnement">
+                <option value="">Sélectionnez une option</option>
+                <option>Diagnostic Swan</option>
+                <option>Pack Essentiel</option>
+                <option>Pack Signature</option>
+                <option>Parcours Transformation</option>
+                <option>Autre accompagnement</option>
+              </select>
+            </div>
+          </div>
+        </section>
+
+        <section class="section-card">
+          <div class="section-head">
+            <div class="section-number">1</div>
+            <div>
+              <h2>Votre situation de départ</h2>
+              <p class="section-desc">L’objectif est de comprendre le point de départ émotionnel et professionnel.</p>
+            </div>
+          </div>
+
+          <div class="field">
+            <label for="q1">1. Quand vous avez contacté Nathalie pour la première fois, dans quel état d’esprit étiez-vous ?</label>
+            <span class="hint">Quelques mots suffisent, mais vous pouvez développer librement.</span>
+            <textarea id="q1" name="q1" placeholder="Ex. perdue, fatiguée, en transition, prête à changer mais sans savoir comment..."></textarea>
+          </div>
+
+          <div class="field">
+            <label for="q2">2. Qu’est-ce qui vous avait retenu(e) jusqu’alors de vous faire accompagner ?</label>
+            <textarea id="q2" name="q2" placeholder="Votre réponse..."></textarea>
+          </div>
+
+          <div class="field">
+            <label for="q3">3. Qu’est-ce qui vous a décidé(e) à franchir le pas avec Maison Swan ?</label>
+            <textarea id="q3" name="q3" placeholder="Votre réponse..."></textarea>
+          </div>
+        </section>
+
+        <section class="section-card">
+          <div class="section-head">
+            <div class="section-number">2</div>
+            <div>
+              <h2>L’expérience d’accompagnement</h2>
+              <p class="section-desc">Votre ressenti sur la méthode, la posture et les moments marquants.</p>
+            </div>
+          </div>
+
+          <div class="field">
+            <label for="q4">4. Comment décririez-vous la manière dont Nathalie vous a vu(e), compris(e) et accompagné(e) ?</label>
+            <span class="hint">Vous pouvez parler de son regard, de sa posture, de sa façon d’écouter, de recadrer ou de faire émerger ce que vous ne voyiez plus clairement.</span>
+            <textarea id="q4" name="q4" placeholder="Votre réponse..."></textarea>
+          </div>
+
+          <div class="field">
+            <label for="q5">5. Y a-t-il eu un moment particulier dans votre travail ensemble qui vous a marqué(e) ?</label>
+            <textarea id="q5" name="q5" placeholder="Un échange, une prise de conscience, une séance..."></textarea>
+          </div>
+
+          <div class="field">
+            <label for="q6">6. Comment vous sentiez-vous après chaque séance ?</label>
+            <textarea id="q6" name="q6" placeholder="Votre réponse..."></textarea>
+          </div>
+        </section>
+
+        <section class="section-card">
+          <div class="section-head">
+            <div class="section-number">3</div>
+            <div>
+              <h2>Les résultats concrets</h2>
+              <p class="section-desc">Ce qui a changé dans vos décisions, votre posture, votre trajectoire ou votre quotidien.</p>
+            </div>
+          </div>
+
+          <div class="field">
+            <label for="q7">7. Qu’est-ce qui a changé concrètement depuis votre accompagnement ?</label>
+            <textarea id="q7" name="q7" placeholder="Dans votre travail, votre posture, vos décisions, votre quotidien..."></textarea>
+          </div>
+
+          <div class="field">
+            <label for="q8">8. Si vous deviez mesurer ce changement, comment le formuleriez-vous ?</label>
+            <span class="hint">Ex. “J’ai décroché un poste en 3 semaines”, “J’ai dit non pour la première fois”, “Je sais enfin où je vais”.</span>
+            <textarea id="q8" name="q8" placeholder="Votre réponse..."></textarea>
+          </div>
+
+          <div class="field">
+            <label for="q9">9. Qu’est-ce que vous n’auriez probablement pas fait ou réalisé sans cet accompagnement ?</label>
+            <textarea id="q9" name="q9" placeholder="Votre réponse..."></textarea>
+          </div>
+        </section>
+
+        <section class="section-card">
+          <div class="section-head">
+            <div class="section-number">4</div>
+            <div>
+              <h2>La différence Maison Swan</h2>
+              <p class="section-desc">Ce qui distingue cet accompagnement d’une prestation plus classique.</p>
+            </div>
+          </div>
+
+          <div class="field">
+            <label for="q10">10. En quoi cet accompagnement était-il différent d’autres expériences de coaching ou de formation que vous avez pu avoir ?</label>
+            <span class="hint">Si c’est votre première expérience, indiquez simplement ce qui vous a surpris(e).</span>
+            <textarea id="q10" name="q10" placeholder="Votre réponse..."></textarea>
+          </div>
+
+          <div class="field">
+            <label for="q11">11. Si vous deviez décrire Maison Swan avec une image, une sensation ou une phrase, laquelle choisiriez-vous ?</label>
+            <span class="hint">L’idée est de capter ce que Maison Swan vous a fait ressentir, au-delà du service rendu.</span>
+            <textarea id="q11" name="q11" placeholder="Votre réponse..."></textarea>
+          </div>
+        </section>
+
+        <section class="section-card">
+          <div class="section-head">
+            <div class="section-number">5</div>
+            <div>
+              <h2>Recommandation</h2>
+              <p class="section-desc">Votre niveau de recommandation et les profils auxquels Maison Swan pourrait être utile.</p>
+            </div>
+          </div>
+
+          <div class="field">
+            <span class="question-label">12. Sur une échelle de 0 à 10, dans quelle mesure recommanderiez-vous Maison Swan à quelqu’un que vous connaissez ?</span>
+            <div class="nps-grid" role="radiogroup" aria-label="Note de recommandation de 0 à 10">
+              <label><input type="radio" name="nps" value="0"><span class="nps-box">0</span></label>
+              <label><input type="radio" name="nps" value="1"><span class="nps-box">1</span></label>
+              <label><input type="radio" name="nps" value="2"><span class="nps-box">2</span></label>
+              <label><input type="radio" name="nps" value="3"><span class="nps-box">3</span></label>
+              <label><input type="radio" name="nps" value="4"><span class="nps-box">4</span></label>
+              <label><input type="radio" name="nps" value="5"><span class="nps-box">5</span></label>
+              <label><input type="radio" name="nps" value="6"><span class="nps-box">6</span></label>
+              <label><input type="radio" name="nps" value="7"><span class="nps-box">7</span></label>
+              <label><input type="radio" name="nps" value="8"><span class="nps-box">8</span></label>
+              <label><input type="radio" name="nps" value="9"><span class="nps-box">9</span></label>
+              <label><input type="radio" name="nps" value="10"><span class="nps-box">10</span></label>
+            </div>
+            <div class="nps-caption"><span>Pas du tout</span><span>Absolument</span></div>
+          </div>
+
+          <div class="field">
+            <label for="q13">13. À qui recommanderiez-vous Nathalie en priorité ?</label>
+            <span class="hint">Quel type de personne, dans quelle situation ?</span>
+            <textarea id="q13" name="q13" placeholder="Votre réponse..."></textarea>
+          </div>
+        </section>
+
+        <section class="section-card">
+          <div class="section-head">
+            <div class="section-number">6</div>
+            <div>
+              <h2>Témoignage utilisable</h2>
+              <p class="section-desc">Cette partie permet de recueillir une formulation éventuellement publiable, uniquement après votre accord.</p>
+            </div>
+          </div>
+
+          <div class="field">
+            <label for="q14">14. Pouvez-vous écrire 2 à 4 phrases que Maison Swan pourrait utiliser comme témoignage sur le site ou LinkedIn ?</label>
+            <span class="hint">Écrivez librement. Le texte ne sera pas publié sans validation préalable.</span>
+            <textarea id="q14" name="q14" placeholder="Votre témoignage en 2 à 4 phrases..."></textarea>
+          </div>
+
+          <div class="field">
+            <span class="question-label">15. Quel niveau d’identification autorisez-vous si votre témoignage est publié ?</span>
+            <span class="hint">Vous choisissez ici le degré d’anonymisation souhaité. Ce choix sera respecté sur tous les supports autorisés.</span>
+            <div class="options">
+              <label class="option"><input type="radio" name="identite" value="prenom_secteur"><span>Prénom + secteur d’activité</span></label>
+              <label class="option"><input type="radio" name="identite" value="prenom"><span>Prénom uniquement</span></label>
+              <label class="option"><input type="radio" name="identite" value="initiales"><span>Initiales uniquement</span></label>
+              <label class="option"><input type="radio" name="identite" value="anonyme"><span>Témoignage totalement anonyme</span></label>
+            </div>
+          </div>
+
+          <div class="divider"></div>
+
+          <div class="field">
+            <span class="question-label">Autorisation de publication</span>
+            <span class="hint">Vous pouvez autoriser un support et en refuser un autre. Rien ne sera publié sans respecter votre niveau d’identification et votre validation finale si vous la demandez.</span>
+            <div class="options">
+              <label class="option"><input type="checkbox" name="accord_site"><span>J’autorise Maison Swan à publier mon témoignage sur le site internet de Maison Swan.</span></label>
+              <label class="option"><input type="checkbox" name="accord_linkedin"><span>J’autorise Maison Swan à publier mon témoignage sur LinkedIn.</span></label>
+              <label class="option"><input type="checkbox" name="accord_identification"><span>J’autorise cette publication uniquement selon le niveau d’identification que j’ai choisi ci-dessus.</span></label>
+              <label class="option"><input type="checkbox" name="validation_finale"><span>Je souhaite relire et valider la version finale avant toute publication.</span></label>
+            </div>
+          </div>
+
+          <div class="consent-box">
+            <p class="legal-text"><strong>Information données personnelles et consentement.</strong> Les informations recueillies dans ce formulaire sont utilisées par Maison Swan afin de recueillir, traiter et, le cas échéant, publier un témoignage client. Le support de publication autorisé, le niveau d’anonymisation choisi et votre éventuelle demande de validation finale seront strictement respectés. Vous pouvez retirer votre accord ou demander l’accès, la rectification ou la suppression de vos données en écrivant à : <strong>contact@maisonswan.fr</strong>. Aucune publication nominative ou identifiable ne sera réalisée sans votre accord explicite.</p>
+          </div>
+        </section>
+
+        <section class="submit-zone">
+          <div>
+            <h2>Merci pour votre retour.</h2>
+            <p>Votre témoignage contribue à rendre plus lisible ce qu’un accompagnement Maison Swan peut changer dans une trajectoire professionnelle.</p>
+          </div>
+          <button type="submit">Envoyer le témoignage</button>
+        </section>
+      </form>
+
+      <p class="footer"><strong>Maison Swan</strong> — Votre transformation commence par ce que vous êtes déjà.</p>
+    </div>
+  </main>
+</body>
+</html>
